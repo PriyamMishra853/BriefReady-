@@ -1,0 +1,55 @@
+{
+  "name": "briefready-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.18.0",
+  "author": "Priyam Mishra <xyzmishra220@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PriyamMishra853/BriefReady-.git"
+  },
+  "description": "BriefReady: Evidence-verified client project scoping workspace — standalone Node HTTP/SSE backend + Next.js App Router frontend.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "pnpm --filter briefready-backend build && node --env-file-if-exists=.env.local --watch backend/dist/server.js",
+    "dev:frontend": "pnpm --filter briefready-frontend dev",
+    "build": "pnpm -r build",
+    "start": "node scripts/start.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck && tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:watch": "vitest tests/unit",
+    "test:e2e": "playwright test",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "next": "16.5.1",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --br-navy: #0f172a;
+  --br-navy-secondary: #1e293b;
+  --br-bg: #faf9f5;
+  --br-surface: #ffffff;
+  --br-ink: #0f172a;
+  --br-ink-muted: #475569;
+  --br-border: #e2e5eb;
+  --br-accent: #0d5c63;
+  --br-accent-hover: #0a464c;
+  --br-confirmed: #16865d;
+  --br-unclear: #c58a25;
+  --br-missing: #d65b62;
+}
+
+.dark {
+  --br-bg: #0a0d12;
+  --br-surface: #11161f;
+  --br-ink: #f8fafc;
+  --br-ink-muted: #cbd5e1;
+  --br-border: #1f2937;
+  --br-accent: #2dd4bf;
+  --br-accent-hover: #14b8a6;
+  color-scheme: dark;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 92, 99, 0.35) transparent;
+}
+
+.dark html,
+html.dark {
+  scrollbar-color: rgba(45, 212, 191, 0.35) transparent;
+}
+
+body {
+  background-color: var(--br-bg);
+  color: var(--br-ink);
+  font-family:
+    var(--font-inter),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Architectural blueprint micro-grid */
+.bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(226, 229, 235, 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 229, 235, 0.7) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(31, 41, 55, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 55, 0.55) 1px, transparent 1px);
+}
+
+/* Lightweight GPU 3D layers & tactile editorial motion */
+.arch-perspective {
+  perspective: 1100px;
+}
+
+.arch-preserve-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.arch-layer-back {
+  transform: translateZ(-12px);
+}
+
+.arch-layer-mid {
+  transform: translateZ(10px);
+}
+
+.arch-layer-front {
+  transform: translateZ(24px);
+}
+
+/* Architectural cursor drafting sheen (pure hairline surface highlight, never neon) */
+.arch-spotlight {
+  position: relative;
+}
+
+.arch-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  background-image: linear-gradient(
+    125deg,
+    rgba(13, 92, 99, 0.06) 0%,
+    transparent 45%,
+    rgba(13, 92, 99, 0.04) 100%
+  );
+  background-position: var(--mx, 50%) var(--my, 50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+.dark .arch-spotlight::after {
+  background-image: linear-gradient(
+    125deg,
+    rgba(45, 212, 191, 0.08) 0%,
+    transparent 45%,
+    rgba(45, 212, 191, 0.04) 100%
+  );
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.arch-flow-dash {
+  animation: flowDash 1.4s linear infinite;
+}
+
+@keyframes briefreadyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.briefready-fade-up {
+  animation: briefreadyFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes briefreadyPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(13, 92, 99, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(13, 92, 99, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(13, 92, 99, 0);
+  }
+}
+
+.briefready-highlight-pulse {
+  animation: briefreadyPulse 0.9s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arch-preserve-3d,
+  .arch-layer-back,
+  .arch-layer-mid,
+  .arch-layer-front {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+}

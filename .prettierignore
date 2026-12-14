@@ -1,0 +1,8 @@
+node_modules/
+.next/
+backend/dist/
+frontend/.next/
+frontend/out/
+coverage/
+pnpm-lock.yaml
+*.pdf
